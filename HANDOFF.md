@@ -52,7 +52,7 @@ Build the installers on your own computer, into `publish/linux/`:
     tools/make-deb.sh
     tools/make-flatpak.sh
 
-Change the web page: edit `site/index.html` and push. It is live a minute or two later. Its download buttons
+Change the web page: edit `site/` (vehicle and world names and numbers are in `site/site.js`) and push. It is live a minute or two later. Its download buttons
 always lead to the newest release.
 
 Send your changes:
