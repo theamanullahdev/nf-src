@@ -1,0 +1,63 @@
+name: Release
+
+# To release an update: raise `version` in Cargo.toml and push to main.
+# A push that does not change the version releases nothing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: release
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Is this version new?
+        id: v
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "v$version is already released."
+          else
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test
+        if: steps.v.outputs.new
+        run: cargo test --release
+      - name: Build the .deb and Flatpak
+        if: steps.v.outputs.new
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy flatpak
+          tools/make-deb.sh
+          tools/make-flatpak.sh
+          # Names without a version, so the web page's links always lead to the newest release.
+          mkdir dist
+          cp publish/linux/*.deb dist/neck-flipper.deb
+          cp publish/linux/*.flatpak dist/neck-flipper.flatpak
+      - name: Publish
+        if: steps.v.outputs.new
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          last=$(git describe --tags --abbrev=0 2> /dev/null || true)
+          {
+            echo "- **Ubuntu, Linux Mint, Debian:** \`neck-flipper.deb\`"
+            echo "- **Any other Linux:** \`neck-flipper.flatpak\`"
+            if [ -n "$last" ]; then
+              printf '\n## Changes\n\n'
+              git log --no-merges --format='- %s' "$last..HEAD"
+            fi
+          } > notes.md
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "Neck Flipper $VERSION" --notes-file notes.md

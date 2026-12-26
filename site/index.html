@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Neck Flipper</title>
+<meta name="description" content="A hill driving game for Linux. Beat the fuel gauge, collect coins and flip for bonuses.">
+<meta property="og:title" content="Neck Flipper">
+<meta property="og:description" content="A hill driving game for Linux.">
+<meta property="og:image" content="https://theamanullahdev.github.io/nf-src/share.jpg">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--soil:#94563a;--deep:#4a2a22;--ink:#17151a;--paper:#f6f1e7;--green:#3f9f35;--gold:#ffc52e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 Ubuntu,"Ubuntu Sans",system-ui,sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.scene{width:100%;height:clamp(230px,32.3vw,62vh);object-fit:cover;object-position:46% 100%}
+.band{padding:clamp(28px,4vw,56px) max(20px,calc(50vw - 600px))}
+.top{background:linear-gradient(#965739,var(--soil) 30%,#7a4430);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{margin:0}h1 img{width:min(100%,460px)}
+.top p{margin:0 0 20px;font-size:19px;max-width:34em}
+.get{display:flex;flex-wrap:wrap;gap:12px}
+.get a{flex:1 1 210px;padding:12px 18px;border-radius:6px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:20px;line-height:1.25;box-shadow:0 5px #0008}
+.get a:first-child{background:#2f7f27;box-shadow:0 5px #1d5418}
+.get a:hover{filter:brightness(1.12)}.get a:active{transform:translateY(4px);box-shadow:0 1px #0008}
+.get small{display:block;font-size:15px;font-weight:400}
+.trailer{background:var(--deep)}
+.trailer video{width:100%;aspect-ratio:16/9;border-radius:6px;background:#000}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:12px}
+.shots img{width:100%;border-radius:6px}
+h2{margin:0 0 12px;font-size:28px;line-height:1.15}
+.install{background:var(--deep);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px}
+pre{margin:0;padding:14px 16px;background:var(--ink);border-radius:6px;overflow-x:auto;font-size:15px}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:15px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}h1 img{width:min(100%,340px);margin:auto}}
+</style>
+<img class="scene" src="scene.webp" width="2560" height="827" alt="Cars and a motorbike racing over green hills, one of them upside down in the air">
+<main>
+<section class="band top">
+<h1><img src="logo.webp" width="900" height="432" alt="Neck Flipper"></h1>
+<div>
+<p>A hill driving game for Linux. Reach the next fuel can before the tank runs dry, collect coins, and flip in the air for bonuses. Just don't land on your head.</p>
+<div class="get">
+<a href="https://github.com/theamanullahdev/nf-src/releases/latest/download/neck-flipper.deb">Download .deb<small>Ubuntu, Mint, Debian</small></a>
+<a href="https://github.com/theamanullahdev/nf-src/releases/latest/download/neck-flipper.flatpak">Download Flatpak<small>Any other Linux</small></a>
+</div>
+</div>
+</section>
+<section class="band trailer">
+<video controls preload="none" poster="poster.jpg" src="trailer.mp4" aria-label="Neck Flipper trailer"></video>
+</section>
+<section class="band shots" aria-label="Screenshots">
+<img loading="lazy" width="1600" height="900" src="countryside-bridge.webp" alt="Crossing a wooden bridge in the countryside">
+<img loading="lazy" width="1600" height="900" src="moon-flip.webp" alt="Flipping on the Moon">
+<img loading="lazy" width="1600" height="900" src="coral-deep-flip.webp" alt="Flipping under the sea in Coral Deep">
+<img loading="lazy" width="1600" height="900" src="mount-ember.webp" alt="Driving past the volcano on Mount Ember">
+<img loading="lazy" width="1600" height="900" src="thrill-park.webp" alt="Driving through Thrill Park">
+<img loading="lazy" width="1600" height="900" src="sky-islands.webp" alt="Driving across the Sky Islands">
+<img loading="lazy" width="1600" height="900" src="neck-flip.webp" alt="Landing a neck flip">
+<img loading="lazy" width="1600" height="900" src="vehicles.webp" alt="Choosing a vehicle in the garage">
+</section>
+<section class="band install">
+<div><h2>Install the .deb</h2><pre>sudo apt install ./neck-flipper.deb</pre></div>
+<div><h2>Install the Flatpak</h2><pre>flatpak install neck-flipper.flatpak</pre></div>
+</section>
+</main>
+<footer class="band">
+<span>© 2026 Cryvex Games</span>
+<a href="https://github.com/theamanullahdev/nf-src/releases">All releases</a>
+</footer>
+</html>

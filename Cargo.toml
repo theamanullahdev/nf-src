@@ -1,0 +1,23 @@
+[package]
+name = "neck-flipper"
+version = "1.0.0"
+edition = "2024"
+description = "A side-view hill driving game: beat the fuel gauge, flip for coins"
+
+[dependencies]
+miniquad = "=0.4.11"
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+
+[features]
+# Scripted input and screenshots for testing. Never in release builds for players.
+dev = []
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,18 @@
+# Offline art tool: turns art/sprites.txt into assets/atlas.bin and src/atlas.rs.
+# The game itself never depends on this crate.
+[package]
+name = "atlas"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+resvg = { version = "0.51", default-features = false }
+miniz_oxide = "0.8"
+ttf-parser = "0.25"
+zopfli = { version = "0.8", default-features = false, features = ["std"] }
+
+[profile.dev]
+opt-level = 3
+
+[workspace]
